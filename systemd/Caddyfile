@@ -1,0 +1,17 @@
+# Drop this at /etc/caddy/Caddyfile (replace <your-domain>).
+# Caddy auto-fetches a Let's Encrypt cert and renews it.
+#
+# Install:
+#   sudo apt install -y debian-keyring debian-archive-keyring apt-transport-https
+#   curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' | sudo gpg --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
+#   curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' | sudo tee /etc/apt/sources.list.d/caddy-stable.list
+#   sudo apt update && sudo apt install caddy
+#   sudo systemctl enable --now caddy
+
+mcp.<your-domain>.com {
+    reverse_proxy localhost:8080
+    encode gzip
+    log {
+        output file /var/log/caddy/sheli-mcp.log
+    }
+}

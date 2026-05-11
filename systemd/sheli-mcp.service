@@ -1,0 +1,38 @@
+[Unit]
+Description=Sheli MCP — Meta Marketing API for AI agents
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=sheli-mcp
+Group=sheli-mcp
+WorkingDirectory=/opt/sheli-mcp
+EnvironmentFile=/opt/sheli-mcp/.env
+ExecStart=/opt/sheli-mcp/sheli-mcp
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+RestrictRealtime=true
+ReadWritePaths=
+
+# Network
+RestrictAddressFamilies=AF_INET AF_INET6
+IPAddressAllow=any
+
+[Install]
+WantedBy=multi-user.target
